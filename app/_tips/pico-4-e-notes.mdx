@@ -49,7 +49,7 @@ For extra functionality and improved eye+face tracking, you can root the headset
 One thing to note is that if the tool fails to do anything and reports constant EDL timeouts, while it tries to use the firehose - it might be that u hit the same bug I did where it is not using the correct programmer for the LPDDR5 that only the Enterprise version uses.
 To fix that - open the `picounlock.ps1` in any text editor and make sure these lines are set up like this:
 
-```ps1
+```
 $FirehoseDDR4Path = Join-Path $WorkingDir "tools\firehoses\prog_firehose_lite.elf"
 $FirehoseDDR5Path = Join-Path $WorkingDir "tools\firehoses\prog_firehose_lite.elf"
 ```
