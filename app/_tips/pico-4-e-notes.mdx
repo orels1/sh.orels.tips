@@ -1,0 +1,96 @@
+---
+title: Pico 4e Notes
+tags: [Hardware, VR]
+type: tip
+created: 2026-11-11T18:08:00-07:00
+---
+
+Here are some things I learned/found when setting up my Pico 4e.
+
+## Quick overview
+
+Why might you care for Pico 4 Enterprise ("4e" going forward)? In short, its a headset thats currently sold at ~$320-360 on ebay and other marketplaces that includes a number of desirable features:
+
+- Pancake optics
+- 2160x2160 90Hz display
+- Eye tracking
+- Face Tracking
+- No need to make an account to use
+- Ability to sideload apps without any extra setup
+- Offline updater
+- You can root it to expand stock functionality
+
+While there are some drawbacks compared to some of the more expensive options, like the Quest Pro, it is still a really good deal coming from basically any headset with no face/eye tracking.
+
+## Initial setup
+
+First things first, to get the best experience - you'll want to update to firmware `5.13.8`.
+[Follow this guide to do so](https://pico4.wiki/guides/ota/).
+
+**Don't forget to check which version of the firmware you are using - `SEK` or `SEKO` or your headset will get stuck boot-looping**
+
+Afterwards, start your headset up and skip all the account setup. There is no need to connect to the internet either just yet. I recommend blocking access to anything but the local network for this headset if your networking gear allows that.
+
+Open settings, go to System, About Device, then click the PUI build number field 10 times to get dev access. This will allow you to install APKs directly from the file browser on-device. Neat!
+
+To set up steam link - go to your SteamVR install location (usually `C:\Program Files (x86)\Steam\steamapps\common\SteamVR`).
+Then go to `drivers\vrlink\resources` folder and grab the SteamLink APK from there.
+Plug in your pico over USB and copy the APK into some folder, e.g. Downloads
+On your pico - open the file browser, switch to all files and install the APK from there.
+
+Once you've done that and connected to wifi - you're basically good to go with the most basic out-of-the box experience. You'll get Eye and Face tracking running through Steam Link and you can push them to VRChat using VRC Face Tracking app on Steam with the "Steam Link" module installed.
+
+## Rooting
+
+For extra functionality and improved eye+face tracking, you can root the headset.
+
+[This tool takes care of everything you need for that, just follow all the steps one by one in the console window that opens](https://github.com/chaixshot/more-picohaxx-tool/tree/main).
+
+One thing to note is that if the tool fails to do anything and reports constant EDL timeouts, while it tries to use the firehose - it might be that u hit the same bug I did where it is not using the correct programmer for the LPDDR5 that only the Enterprise version uses.
+To fix that - open the `picounlock.ps1` in any text editor and make sure these lines are set up like this:
+
+```ps1
+$FirehoseDDR4Path = Join-Path $WorkingDir "tools\firehoses\prog_firehose_lite.elf"
+$FirehoseDDR5Path = Join-Path $WorkingDir "tools\firehoses\prog_firehose_lite.elf"
+```
+
+All I did was rename the first line's filename from `prog_firehose_ddr` to `prog_firehose_lite`. So that the DDR5 image is used.
+
+From then on you should be able to just go through all the steps one by one until you are back in the OS with magisk installed.
+
+The [picohaxx-tool](https://github.com/chaixshot/more-picohaxx-tool) repo has some suggestions on what you might wanna add, but if you just want to improve face and eyetracking - you already have everything you need.
+You can also debloat your hedset using [this tool](https://pico4.wiki/debloat/). It gives you a magisk module you can install via the magisk app on your headset.
+
+## Improving Face and Eye tracking
+
+While raw SteamLink gives you the basics - I found the results quite meh, so after trying all the options available at the time (October 2026) - I ended up landing on this combo:
+
+- [UnifiedPicoModule](https://github.com/WolalaQAQ/UnifiedPicoModule) for the VRCFT side. Simply download the zip and install it in VRCFT via the zip install button
+- [PicoFacialBridge](https://github.com/WolalaQAQ/PicoFacialBridge) app for the headset. Sideload the APK same way you did with SteamLink
+
+**If you rooted your headset** you can also install the [PicoET-Enhance](https://github.com/WolalaQAQ/PicoET-Enhance) magisk module to allow independent gaze tracking and all that fancy stuff.
+
+If you never installed a magisk module before - simply copy the archive onto your device, then open magisk, modules, click add/install and select the archive on your system, then reboot.
+
+PicoFacialBridge should then show you that you have the enhanced eye tracking available.
+
+You might still have to tinker with parameter remapping in VRCFT afterwards. For example, my face produced a constant `NoseSneer: 1.0` which ruined every other shape, so i had to set that to 0-0 in the remapping so it doesnt use that shape at all.
+
+## Personal experience notes and comparisons
+
+For context, my current headset at the time of writing is Quest Pro, so I'll be comparing to that. Which is roughly ~2x the price on the used market atm.
+
+Pico 4e, compared to Quest Pro:
+- Has way dimmer screens, thats probably the main bummer
+- Has a much better mic
+- Has worse speakers (altho those can be improved with an EQ app, grab one from FDroid)
+- Has much more finnicky and less smooth facetracking
+- The OS is so barebones its basically an app launcher. There are ways to make it more multitasking-friendly but I didnt find it worth it
+- The passthrough is a single 2D camera, so imo its even worse than a Quest 2/ Quest Pro, at least those have depth
+- Has NO meta bullshit or any other account nonsense
+- Controllers track well and seem pretty well built, even if they're a little odd
+
+All in all, for half the price of a Quest Pro - its a really nice entrypoint into Eye+Face tracking. If you are coming from an older gen headset, or a headset with no tracking, I think its a no-brainer choice.
+
+Hope this helps!
+
