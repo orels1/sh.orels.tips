@@ -1,0 +1,128 @@
+So I've been really enjoying my time with the Frame, however, I'd lie if I said that its a flawless experience. However, I think it _can_ be a pretty great experience with some tinkering.
+
+This page is my attempt to share all of the tinkering I did on my own. Skipping all the mistakes, solutions, and products that didn't work for me so you can get right to the good parts.
+
+Hope this helps ❤️
+### Using the desktop
+
+Most things in this guide will require using the desktop. All you need to do is click on a little "+" icon on the VR dashboard, then select "Desktop". That will launch a full linux desktop view you can use to browse the web, install apps, manage files and run commands, the usual stuff.
+
+If you have a Steam Deck and used the desktop mode there - this is the same thing. Although you don't need to "reboot" to get in and out of it here, it stays alive in the background unless you explicitly close the window.
+
+### Plugging things into the frame
+
+You will need a USB-C power+data splitter to be able to use external devices with the frame while charging. There is a bunch of splitters out there, but this one gave me the best results. There's a ton of brands rebadging this exact splitter, so just find one that looks the same
+https://www.amazon.ca/dp/B0DCBNGXKG
+
+The frame's back USB port has a very low amperage limit (~0.5A) so having both a USB-C DAC + a Face Tracker plugged into it can (and often will) push beyond that limit and restart the port, which will cause audio dropouts, charging pauses and face tracking freezing. So I suggest using wireless audio or built-in speakers to avoid this
+
+### Using wired audio
+
+If you want to use the frame with wired headphones, then I recommend this USB-c DAC that you can plug into the splitter mentioned above
+https://www.amazon.ca/dp/B082WG5VTK
+
+### Using wireless audio
+
+Any wireless headphones/earbuds will do. But if you want a budget suggestion with reasonable latency (~50ms), here are some Moondrop earbuds I personally use with the frame / my friends are using:
+
+- [Space Travel 2](https://www.amazon.ca/Moondrop-Space-Travel-Noise-Canceling-Low-Latency/dp/B0FGDBP2ZZ/)
+    - Super cheap ($35 CAD)
+- [Pudding TWS](https://www.amazon.ca/MOONDROP-Earphone-Wireless-Interactive-Bluetooth/dp/B0H2DHG9DY)
+- [Mirage TWS](https://www.amazon.com/Moondrop-Hatsune-Miku-Mirage-RT-Adaptive/dp/B0HP9WGPQF)
+    - Basically the same as Pudding, but in fancy miku colors!
+
+> Make sure to switch these earbuds into "game mode" / "low latency mode" or you'll get pretty terrible latency. On most moondrop buds it is 4 taps/clicks on the controls to do that
+
+### Using Face + Eye tracking in VRChat
+
+If you have a Vive Focus Vision facetracker, [you can use this guide](https://note.com/fellica_vrc/n/n372999b61d8a?hl=en). [Web archive link](https://web.archive.org/web/2/https://note.com/fellica_vrc/n/n372999b61d8a?hl=en).
+
+If you have a babble-compatible tracker, then all you need to do is plug it into the USB port using the splitter linked at the top. You can use any USB-A to USB-C adapter if needed.
+
+For tracker mounts, here are the commonly used options:
+- https://www.printables.com/model/1902859-bonn-mounts-for-steam-frame-babble-vft-vive-facial/files
+- https://www.printables.com/model/1855280-steam-frame-ft-mount-w-arcturus-vision/files
+- [Combo FT+FBT-calibrator mount](https://www.printables.com/model/1863202-steam-frame-facetracker-mount-with-magnetic-vive-a)
+    - This one is a little over-engineered, but its a good base if you want to edit
+
+In most cases you should just install the [Babble Frame Runtime](https://github.com/Project-Babble/Babble-Frame-Runtime). Depending on your face tracker - you might need to go into the BFR settings -> Face Tracking -> Click the little arrow on the right of the active camera and set the proper resolution/rotation.
+
+In most cases the tracking will not be perfect and you'll need to go to VRCFT's settings, enable Parameter Adjustment, and adjust the 0-1 sliders to tame the results.
+
+Raising the first slider value will make the expression harder to trigger, while lowering the second slider will make it reach the max value sooner. So if your cheeks are constantly puffed - simply raise the first slider for the Cheeks. And if your smile barely shows up - adjust the second slider for "Mouth Smile".
+
+Eyetracking should "just work".
+
+### Using Frame's built-in microphone
+
+Despite what you might've heard VRC frame users sound like, the actual microphone hardware on the frame is pretty solid. Unfortunately, the echo cancellation algorithm the frame uses crunches your voice to an insane degree. And it doesn't go away even when using external audio.
+
+At the time of writing, the only application that properly allows you to disable echo cancellation through a user-friendly UI is the [frame-mic-tuner](https://github.com/sasaken1102r/frame-mic-tuner). It is mostly written by AI, as most frame software is atm.
+
+If someone wants to figure out what it actually does, it hooks up a wireplumber plugin (in `frame-mic-tracker.lua`) which in turn toggles the `echo_cancel_source` and `echo_cancel_sink` node's `filter.smart.enabled` metadata property. At least as far as I understand it. Check out it's `contrib` folder for reference.
+
+> When using external audio (wired or wireless) you should basically always have echo cancellation off
+
+---
+title: Steam Frame Tips
+tags: [Hardware]
+type: guide
+created: 2026-11-29T06:08:59Z
+---
+
+You **can** also use use built-in speakers with echo-cancellation off, but you should be mindful of your volume levels, as the sound will start leaking back into the headset.
+
+### Using Frame's built-in speakers
+
+A lot of people have complained about the general quality of the Frame's built-in audio. And while its not perfect, I don't think its necessarily the fault of the speaker hardware. I think they just need some EQ.
+
+To add EQ to the frame, I recommend using `JamesDSP` from flathub.
+If you're unfamiliar with installing apps from flathub (Discover store), do the following:
+
+- Click "+" on your VR Dashboard
+- Select "Desktop"
+- Click the little blue shopping bag icon to open the store
+- Let it refresh for a bit
+- Then search for "DSP", it should pop up. Purple icon with the EQ sliders.
+
+In the app, you'll want to go to the EQ section and basically do a V curve, the mids on the frame are overly loud to my ears, and to make it closer to Quest 3 / Pro audio where its good enough for chatting to friends on VRC and watching youtube - i just have cranked up bass frequencies, a slight dip on the mids, and a bit of a bump on the highs.
+
+Best part is that you can tune it while in VRChat! You can click Bypass on and off to compare until the voices sound less muddy and more crisp and full to your ears. You might need to bump the volume a little as you lower the mids to be able to hear everyone.
+
+You can then tell JamesDSP to run on startup in its settings. All you will need to do then is open "Desktop" as you start the frame so it hooks into the system.
+
+> You should avoid running JamesDSP from the dash directly, as it will then run as 2 separate instances if you ever open your desktop. As using the desktop is incredibly common on the frame, I suggest you only run it from the desktop.
+
+_With all that said, the speakers will still leave a lot to be desired, and will never match the Index audio. Hope we'll get a proper audio strap at some point!_
+
+### Typing on the frame
+
+As it stands - frame's built-in keyboard is not really good enough to be used on the desktop.
+
+For now I'm using [steam-frame-full-keyboard](https://github.com/TaiKeid/steam-frame-full-keyboard/) with all the bells and whistles turn off. As it gives me all the special keys I need.
+
+### Using wireless mouse and keyboard
+
+Wireless keyboards are a no-brainer. They just work out of the box. I've been using both my Keychron Q1 HE as well as a little foldable [ProtoArc XK01 TP](https://www.amazon.ca/dp/B0DNLX2H71) keyboard with a touchpad. The touchpad is not _that_ good at doing anything serious on the frame beyond simple web browsing, so I recommend an actual wireless mouse if you want to do some work/coding/writing on the frame.
+
+One thing to note about the mouse is that out of the box it will only be useful in the Desktop view. Where it will get a full cursor in everything. As well as when running regular 2D games on the frame itself/streaming them from your PC.
+
+There is, however, a way to have your mouse be a full controller laser pointer replacement, via [frametop](https://github.com/Frametop/frametop).
+
+However, frametop is... a BIG piece of software with 1000 different features. I personally don't really care for any of them but the 3d mouse. So when installing it I recommend doing the following:
+
+- Using the compiled experimental build (you can also let it build it locally, but its a fairly large download and it takes a while, do that if you are worried about prebuilt binaries tho)
+- Saying "no" in basically every prompt: hand tracking, collab, gaze tracking, etc
+- After it restarts your steamvr at the end (if you say yes to that) to load the driver - your mouse should work
+- I, personally, suggest going to the frametop desktop view, opening frametop settings and removing all the keybindings (besides the show hide one) in the keyboard settings, and disabling opening of screens on startup (I'm not sure if thats an option still, but if it is - turn it off).
+- After you restart steamvr again after that - you will have a proper 3D mouse.
+- To use the regular non-frametop desktop view - you can use "Native Desktop" shortcut in the "+" menu of your VR dashboard. Its basically the same as your old "Desktop" shortcut. I personally removed the updated "Desktop" one from my quicklist so i dont accidentally touch it
+
+### Random notes and quirks
+
+- Some browsers are unhappy when launched directly from the dashboard, e.g. vivaldi, brave. Chrome seems _fine_, Firefox/zen as well
+- If your feel like left and right eye of your frame has different brightness when looking at dark objects - you can update to the latest Beta software in settings to fix that
+- If you have a powerful wifi 6E/7 router running at 320mhz channel width, you might experience weird packet loss issues. I had that plague my setup using Unifi Express 7. Switching to 160 made the experience flawless
+- Steam Frame's dongle/multi-link seems to dislike the setup where the dongle has poor reception or fluctuates between good and poor reception. E.g. if you're playing in another room. I found that unplugging the streaming dongle in such cases is the only way to get a stable stream
+- You should totally try playing some games directly on the frame, its actually really nice
+- If you don't have the Arcturus Vision passthrough camera and want to play in the playspace with basestations - i recommend avoiding using the passthrough, or you will get strobed by the blinking lights of the base stations, especially if your room is dark. Simply click the little eye icon to disable passthrough
