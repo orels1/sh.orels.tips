@@ -18,6 +18,60 @@ Most things in this guide will require using the desktop. All you need to do is 
 
 If you have a Steam Deck and used the desktop mode there - this is the same thing. Although you don't need to "reboot" to get in and out of it here, it stays alive in the background unless you explicitly close the window.
 
+### Connecting to your PC and running VR games
+
+99% of the time, instead of using the library on the frame itself to Stream a game you should click on the little Heeadset with a wireless signal icon on your dashboard (left of the time and battery icons), find your PC in the list, click "Advanced" and select "Steam VR Without Game".
+
+This basically makes it the same experience as local VR. And won't kick you out of streaming if the game crashes.
+
+Any app/vr tool that runs on your PC + your desktops will be marked with a green monitor icon on your VR Dash.
+
+### SteamLink settings for best visual quality
+
+SteamLink settings can be a little finnicky, but here's how I'm using it and rationale behind it.
+To access SteamLink settings, connect to your PC following the steps above, then click the Steam icon with the green "remote" marker on your Dashboard. Then go to SteamLink
+
+- Bitrate: Manual
+  - If using the Frame dongle: ~250
+  - If using a good WiFi 6E/7 router: 300-max
+- Encoding size: Manual, 750-850
+  - While you can max it out - it will mean that you're pushing more pixels through the same amount of bitrate. As a result you will see more compression artifacts in challenging encoding scenarios, e.g. being in a VRChat world with a lot of screen-space effects like volumetric fog, etc.
+  - Since the high res foveated encoding window is eyetracked - you can get away with a much smaller size (push it as small as you can do without noticing it in-game), which in turn will get you as clear of an image as possible
+- Overlay Quality: Ultra
+  - Supersamples the overlays for clearer image
+
+### Avoid being kicked to passthrough when leaving the playspace
+
+- Go to VR Settings
+- Camera
+- Disable Room View
+
+### Using Playspace moving via Advanced Settings
+
+Due to how the frame aligns playspaces between your PC and itself - you will need to use Avanced Settings directly on the frame instead of your main PC.
+If you plan on switching to the frame as your main headset - you can simply disable AdvancedSettings in your Startup Applications inside the SteamVR settings to skip any pc-side setup.
+
+To setup Playspace movement on your frame:
+
+- Go to the Steam Library tab on your frame
+- Search for Advanced Settings
+- It might say "Stream from XYZ" on the play button, if so - click the little dropdown arrow and select "This Steam Frame"
+- Proceed to install
+- Click the gear icon on the right of the Advanced Settings page
+- Select Properties
+- Go to the "Game Versions and Betas"
+- Select the "beta" option at the bottom
+
+This will switch you to the native frame-compatible build of OVR Advanced Settings (v6.0.0+), which allows you to do everything you're used to in the PC Version of OVRAS directly on the frame.
+
+After launching OVRAS, don't forget to go to the "Bindings" menu and set up your controller bindings, as everything will be default here.
+
+If you wish to keep OVRAS on your main PC (e.g. for other VR Headsets), after connecting to the PC from the frame, go to the OVRAS tab on your VR Dashboard (the one with the green "remote" icon), then go to bindings, and unbind any space drag/space turn shortcuts from the Steam Frame controllers. Otherwise you'll be adjusting the playspace twice which can lead to complete playspace desync, making the VR Dashboard unusable until SteamVR restart on your PC
+
+### Mixed Playspace for FBT
+
+I'm using [this combined tracker mount](https://www.printables.com/model/1863202-steam-frame-facetracker-mount-with-magnetic-vive-a) together with [Calcium](https://github.com/PiMaker/Calcium) calibrator app for a very seamless setup that doesn't require any extra recalibration or tinkering.
+
 ### Plugging things into the frame
 
 You will need a USB-C power+data splitter to be able to use external devices with the frame while charging. There is a bunch of splitters out there, but this one gave me the best results. There's a ton of brands rebadging this exact splitter, so just find one that looks the same
