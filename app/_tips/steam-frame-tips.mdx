@@ -72,6 +72,13 @@ If you wish to keep OVRAS on your main PC (e.g. for other VR Headsets), after co
 
 I'm using [this combined tracker mount](https://www.printables.com/model/1863202-steam-frame-facetracker-mount-with-magnetic-vive-a) together with [Calcium](https://github.com/PiMaker/Calcium) calibrator app for a very seamless setup that doesn't require any extra recalibration or tinkering.
 
+If you don't have a spare tracker to put on your head yet - you can use the classic [Space Calibrator]() method.
+Install it through steam, turn on one of your trackers (e.g. Hip) and hold it in your hand while also holding the Steam Frame controller. Select your Frame's controller and the tracker in the Space Calibrators UI and press Calibrate. Slowly move your arm in the ∞ shape (figure 8 on its side, if you will), as instructed, until the calibration finishes.
+
+While not perfect, it will get you going in the meantime. You might need to recalibrate from time to time as the calibration drifts, hence why using an extra tracker is generally recommended.
+
+_ahem, fluxpose when?_
+
 ### Plugging things into the frame
 
 You will need a USB-C power+data splitter to be able to use external devices with the frame while charging. There is a bunch of splitters out there, but this one gave me the best results. There's a ton of brands rebadging this exact splitter, so just find one that looks the same
@@ -100,7 +107,7 @@ Any wireless headphones/earbuds will do. But if you want a budget suggestion wit
 
 If you have a Vive Focus Vision facetracker, [you can use this guide](https://note.com/fellica_vrc/n/n372999b61d8a?hl=en). [Web archive link](https://web.archive.org/web/2/https://note.com/fellica_vrc/n/n372999b61d8a?hl=en).
 
-If you have a babble-compatible tracker, then all you need to do is plug it into the USB port using the splitter linked at the top. You can use any USB-A to USB-C adapter if needed.
+If you have a babble-compatible tracker, then all you need to do is plug it into the USB port using the splitter linked at the top. You can use any USB-A to USB-C adapter if needed. 
 
 For tracker mounts, here are the commonly used options:
 - [https://www.printables.com/model/1902859-bonn-mounts-for-steam-frame-babble-vft-vive-facial/files](https://www.printables.com/model/1902859-bonn-mounts-for-steam-frame-babble-vft-vive-facial/files)
@@ -109,6 +116,8 @@ For tracker mounts, here are the commonly used options:
     - This one is a little over-engineered, but its a good base if you want to edit
 
 In most cases you should just install the [Babble Frame Runtime](https://github.com/Project-Babble/Babble-Frame-Runtime). Depending on your face tracker - you might need to go into the BFR settings -> Face Tracking -> Click the little arrow on the right of the active camera and set the proper resolution/rotation.
+
+> If you are using an ESP32-based DIY Babble tracker, make sure to use the EPSIDF firmware instead of the one linked on the babble docs. Otherwise it won't show up in Babble frame runtime. Thanks [@arti.gay](https://bsky.app/profile/arti.gay) for calling it out!
 
 In most cases the tracking will not be perfect and you'll need to go to VRCFT's settings, enable Parameter Adjustment, and adjust the 0-1 sliders to tame the results.
 
@@ -170,7 +179,7 @@ However, frametop is... a BIG piece of software with 1000 different features. I 
 - Using the compiled experimental build (you can also let it build it locally, but its a fairly large download and it takes a while, do that if you are worried about prebuilt binaries tho)
 - Saying "no" in basically every prompt: hand tracking, collab, gaze tracking, etc
 - After it restarts your steamvr at the end (if you say yes to that) to load the driver - your mouse should work
-- I, personally, suggest going to the frametop desktop view, opening frametop settings and removing all the keybindings (besides the show hide one) in the keyboard settings, and disabling opening of screens on startup (I'm not sure if thats an option still, but if it is - turn it off).
+- I, personally, suggest turning off frametop's actual displays and just using native desktop instead, as it is much more reliable in my experience. To do that - go to VR Settings, Startup/Shutdown and disable `frametop` in the startup applications list. This will leave the 3D mouse addon active, but won't auto-start the frametop screens. Which you can still access manually by using the "Desktop" option via the "+" menu on the VR Dashboard.
 - After you restart steamvr again after that - you will have a proper 3D mouse.
 - To use the regular non-frametop desktop view - you can use "Native Desktop" shortcut in the "+" menu of your VR dashboard. Its basically the same as your old "Desktop" shortcut. I personally removed the updated "Desktop" one from my quicklist so i dont accidentally touch it
 
@@ -181,4 +190,4 @@ However, frametop is... a BIG piece of software with 1000 different features. I 
 - If you have a powerful wifi 6E/7 router running at 320mhz channel width, you might experience weird packet loss issues. I had that plague my setup using Unifi Express 7. Switching to 160 made the experience flawless
 - Steam Frame's dongle/multi-link seems to dislike the setup where the dongle has poor reception or fluctuates between good and poor reception. E.g. if you're playing in another room. I found that unplugging the streaming dongle in such cases is the only way to get a stable stream
 - You should totally try playing some games directly on the frame, its actually really nice
-- If you don't have the Arcturus Vision passthrough camera and want to play in the playspace with basestations - i recommend avoiding using the passthrough, or you will get strobed by the blinking lights of the base stations, especially if your room is dark. Simply click the little eye icon to disable passthrough
+- If you don't have the Arcturus Vision passthrough camera and want to play in the playspace with basestations - i recommend avoiding using the passthrough, or you will get strobed by the blinking lights of the base stations, especially if your room is dark. Go to VR Settings -> Camera and disable Room View to avoid that
