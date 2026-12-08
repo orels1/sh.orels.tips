@@ -166,6 +166,32 @@ As it stands - frame's built-in keyboard is not really good enough to be used on
 
 For now I'm using [steam-frame-full-keyboard](https://github.com/TaiKeid/steam-frame-full-keyboard/) with all the bells and whistles turn off. As it gives me all the special keys I need.
 
+### Using hand tracking
+
+Frame doesn't come with hand tracking out of the box, but you can use a 3rd party tool to track your hands instead using meta's on-device tracking models.
+
+The tool I had the most success with so far (December 2026) is [UmeFrame](https://github.com/Minty245/UmeFrame). It offers tracking via open source models or the meta's quest 3 model extracted from the firmware.
+
+I do recommend using the Quest 3 model as its definitely the best option out there.
+
+When running the installer you need to select option 2 (at the time of writing), which will then request a base URL from you.
+
+At this point in time, the trusted archive of Meta Quest 3 firmwares is located at
+
+```shell
+https://cocaine.trade/Quest_3_firmware
+```
+
+_And yes, it is really called that, what can you do_
+
+The model will take a bit to be built and set up on your frame. Then it will just work automatically whenever your hands are in view and the controllers aren't.
+
+You can change the tracked hand visuals and turn off the tracking completely using the "UmeFrame" app launched from the VR Dashboard.
+
+The higher framerate tracking options are nice, but they completely turn off controller tracking, so make sure to _not_ turn off your hand tracking while also running in high framerate mode... I might've done that, but thankfully i still had my mouse set up so i could use it to toggle the tracking back to the default mode.
+
+As for the experience overall versus older tools like `steam-frame-hand-tracking`, UmeFrame seems to be way less taxing on your system, as, afaict, its actually using the neural processor available on the Frame's SoC, just like the Quest, instead of running all the inference on the CPU, which actually makes it viable to use.
+
 ### Using wireless mouse and keyboard
 
 Wireless keyboards are a no-brainer. They just work out of the box. I've been using both my Keychron Q1 HE as well as a little foldable [ProtoArc XK01 TP](https://www.amazon.ca/dp/B0DNLX2H71) keyboard with a touchpad. The touchpad is not _that_ good at doing anything serious on the frame beyond simple web browsing, so I recommend an actual wireless mouse if you want to do some work/coding/writing on the frame.
