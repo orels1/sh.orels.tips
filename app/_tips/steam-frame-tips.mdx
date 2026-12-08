@@ -12,6 +12,23 @@ None of the links are affiliate or using trackers, amazon is just the most widel
 
 Hope this helps ❤️
 
+## Table of Contents
+
+- [Using the desktop](#using-the-desktop)
+- [Connecting to your PC and running VR games](#connecting-to-your-pc-and-running-vr-games)
+- [SteamLink settings for best visual quality](#steamlink-settings-for-best-visual-quality)
+- [Avoid being kicked to passthrough when leaving the playspace](#avoid-being-kicked-to-passthrough-when-leaving-the-playspace)
+- [Using Playspace moving via Advanced Settings](#using-playspace-moving-via-advanced-settings)
+- [Mixed Playspace for FBT](#mixed-playspace-for-fbt)
+- [Using wireless audio](#using-wireless-audio)
+- [Using Face + Eye tracking in VRChat](#using-face--eye-tracking-in-vrchat)
+- [Using Frame's built-in microphone](#using-frames-built-in-microphone)
+- [Using Frame's built-in speakers](#using-frames-built-in-speakers)
+- [Typing on the frame](#typing-on-the-frame)
+- [Using hand tracking](#using-hand-tracking)
+- [Using wireless mouse and keyboard](#using-wireless-mouse-and-keyboard)
+- [Random notes and quirks](#random-notes-and-quirks)
+
 ### Using the desktop
 
 Most things in this guide will require using the desktop. All you need to do is click on a little "+" icon on the VR dashboard, then select "Desktop". That will launch a full linux desktop view you can use to browse the web, install apps, manage files and run commands, the usual stuff.
@@ -48,6 +65,8 @@ To access SteamLink settings, connect to your PC following the steps above, then
 
 ### Using Playspace moving via Advanced Settings
 
+> As of version 6.2.2 (December 2026), OVRAS has a workaround for the frame's playspace alignment, which allows you to keep OVRAS running only on the PC. So you should try that version, especially if you encounter any issues with the standalone one. The original guide is still left below for standalone use. I personally still use it standalone.
+
 Due to how the frame aligns playspaces between your PC and itself - you will need to use Avanced Settings directly on the frame instead of your main PC.
 If you plan on switching to the frame as your main headset - you can simply disable AdvancedSettings in your Startup Applications inside the SteamVR settings to skip any pc-side setup.
 
@@ -57,10 +76,6 @@ To setup Playspace movement on your frame:
 - Search for Advanced Settings
 - It might say "Stream from XYZ" on the play button, if so - click the little dropdown arrow and select "This Steam Frame"
 - Proceed to install
-- Click the gear icon on the right of the Advanced Settings page
-- Select Properties
-- Go to the "Game Versions and Betas"
-- Select the "beta" option at the bottom
 
 This will switch you to the native frame-compatible build of OVR Advanced Settings (v6.0.0+), which allows you to do everything you're used to in the PC Version of OVRAS directly on the frame.
 
@@ -72,10 +87,26 @@ If you wish to keep OVRAS on your main PC (e.g. for other VR Headsets), after co
 
 I'm using [this combined tracker mount](https://www.printables.com/model/1863202-steam-frame-facetracker-mount-with-magnetic-vive-a) together with [Calcium](https://github.com/PiMaker/Calcium) calibrator app for a very seamless setup that doesn't require any extra recalibration or tinkering.
 
-If you don't have a spare tracker to put on your head yet - you can use the classic [Space Calibrator]() method.
+If you don't have a spare tracker to put on your head yet - you can use the classic [Space Calibrator]() method. Or you can try the Quest Lighthouse Sync.
+
+#### The Space Caliubrator fixed calibration 
+
 Install it through steam, turn on one of your trackers (e.g. Hip) and hold it in your hand while also holding the Steam Frame controller. Select your Frame's controller and the tracker in the Space Calibrators UI and press Calibrate. Slowly move your arm in the ∞ shape (figure 8 on its side, if you will), as instructed, until the calibration finishes.
 
 While not perfect, it will get you going in the meantime. You might need to recalibrate from time to time as the calibration drifts, hence why using an extra tracker is generally recommended.
+
+#### Quest Lighthouse Sync
+
+Another option is to use [QuestLHSync](https://github.com/CreoleVR/QuestLHSync). Which uses the frame's cameras to detect and track your base stations to automatically calibrate the frame's space to them.
+
+Couple notes/caveats if you encounter issues:
+
+- 3 base stations is basically a minimum required, with only two you will most likely have noticeable drift and or shifts in the playspace as the base stations come in and out of the frame's view
+- Your space should generally be as dark as possible, providing good contrast
+- Reflective objects are still a big problem, especially because the frame itself creates a giant glowing hotspot
+- If you're using the arctrus vision camera, you might need to unplug it while starting QuestLHSync, or it might try to use the color camera instead of the IR one, which doesn't work
+
+Overall, it seems like it either works great or doesn't work at all for people. But at this point enough of my friends have uesd it for me to at least mention this tool. I am still using an extra head tracker, personally.
 
 _ahem, fluxpose when?_
 
